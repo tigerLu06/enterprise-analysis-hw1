@@ -51,11 +51,14 @@ fig.tight_layout()
 fig.savefig(FIGURES / "q5_distribution.png", dpi=150)
 plt.show()
 
-# 营业收入右偏严重，补充对数坐标直方图便于观察主体分布
-fig, ax = plt.subplots(figsize=(6, 3.5))
-ax.hist(rev.filter(rev > 0), bins=60, color="#4C72B0", edgecolor="white")
+# 营业收入右偏严重，补充对数坐标直方图（使用等比对数分箱）便于观察主体分布
+pos_rev = rev.filter(rev > 0)
+r_min, r_max = pos_rev.min(), pos_rev.max()
+log_bins = [r_min * (r_max / r_min) ** (i / 45) for i in range(46)]
+fig, ax = plt.subplots(figsize=(6.5, 3.6))
+ax.hist(pos_rev, bins=log_bins, color="#4C72B0", edgecolor="white")
 ax.set_xscale("log")
-ax.set(title="营业收入直方图（对数横轴，仅收入 > 0）", xlabel="营业收入（万元，对数）",
+ax.set(title="营业收入直方图（对数横轴，仅收入 > 0）", xlabel="营业收入（万元，对数刻度）",
        ylabel="记录数")
 fig.tight_layout()
 fig.savefig(FIGURES / "q5_revenue_log_hist.png", dpi=150)

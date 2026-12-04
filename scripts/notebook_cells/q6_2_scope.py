@@ -51,6 +51,7 @@ for x, y1, y2 in zip(scope["year"], scope["full_diff"], scope["balanced_diff"]):
                     xytext=(0, 8 if y >= other else -15), ha="center",
                     fontsize=8, color=color)
 ax.set_xticks(scope["year"].to_list(), scope["year_pair"].to_list())
+ax.margins(x=0.08, y=0.18)
 ax.set(title="相邻年份平均营业收入差额：全样本 vs 平衡样本",
        xlabel="相邻年份", ylabel="本年均值 − 上年均值（万元）")
 ax.legend()
