@@ -336,7 +336,7 @@
     </div>
 
     <p>
-      在 5,025 份去重财报中，营业收入非缺失有效样本为 <strong>4,858 条</strong>：第一、第三四分位数分别为 <strong>1,861.18 万元</strong>与 <strong>7,213.08 万元</strong>，样本标准差达 <strong>19,063.66 万元</strong>，最小值 <strong>0.00 万元</strong>（共 46 条零收入记录），最大值达 <strong>595,413.00 万元</strong>（<code>REP-E000002-2022-1</code>）。由于少数超大流水企业（如 <code>E000002</code> 六年营业收入均在 38.9 万—59.5 万万元之间）拉高了算术均值，衡量典型企业收入规模时应优先参考中位数与四分位距。
+      在 5,025 份去重财报中，营业收入非缺失有效样本为 <strong>4,858 条</strong>：第一、第三四分位数分别为 <strong>1,861.19 万元</strong>与 <strong>7,213.08 万元</strong>，样本标准差达 <strong>19,063.66 万元</strong>，最小值 <strong>0.00 万元</strong>（共 46 条零收入记录），最大值达 <strong>595,413.00 万元</strong>（<code>REP-E000002-2022-1</code>）。由于少数超大流水企业（如 <code>E000002</code> 六年营业收入均在 38.9 万—59.5 万万元之间）拉高了算术均值，衡量典型企业收入规模时应优先参考中位数与四分位距。
     </p>
     <p>
       利润率要求 <code>营业收入 &gt; 0</code> 且净利润非缺失，有效样本为 <strong>4,707 条</strong>：<code>Q1 = -0.0270</code>、<code>Q3 = 0.1880</code>，样本标准差 <strong>0.1698</strong>，最小值 <strong>-0.5283</strong>，最大值 <strong>2.5000</strong>。抽查最大亏损报告 <code>REP-E000157-2024-1</code>（营业收入 85,432.90 万元、净利润 -24,975.42 万元）与最高收入报告 <code>REP-E000002-2022-1</code>（营业收入 595,413.00 万元、净利润 735.28 万元）回查原表均满足会计恒等式且六年序列连续，应予保留并在汇总分析中关注权重结构。
@@ -375,7 +375,7 @@
 <tr class=''><td>2022</td><td class='num'>822</td><td class='num'>6,866.06</td><td class='num'>3,586.49</td><td class='num'>22,259.21</td><td class='num'>1,955.45</td><td class='num'>7,205.22</td><td class='num'>0.00</td><td class='num'>595,413.00</td></tr>
 <tr class=''><td>2023</td><td class='num'>868</td><td class='num'>7,057.68</td><td class='num'>3,976.76</td><td class='num'>18,139.62</td><td class='num'>2,060.33</td><td class='num'>7,580.33</td><td class='num'>0.00</td><td class='num'>469,008.00</td></tr>
 <tr class=''><td>2024</td><td class='num'>888</td><td class='num'>7,282.65</td><td class='num'>3,978.40</td><td class='num'>19,432.42</td><td class='num'>2,039.68</td><td class='num'>8,195.11</td><td class='num'>0.00</td><td class='num'>519,351.00</td></tr>
-<tr class='highlight-row'><td>2019—2024</td><td class='num'>4,858</td><td class='num'>6,662.03</td><td class='num'>3,589.03</td><td class='num'>19,063.66</td><td class='num'>1,861.18</td><td class='num'>7,213.08</td><td class='num'>0.00</td><td class='num'>595,413.00</td></tr></tbody>
+<tr class='highlight-row'><td>2019—2024</td><td class='num'>4,858</td><td class='num'>6,662.03</td><td class='num'>3,589.03</td><td class='num'>19,063.66</td><td class='num'>1,861.19</td><td class='num'>7,213.08</td><td class='num'>0.00</td><td class='num'>595,413.00</td></tr></tbody>
         </table>
       </div>
       <div class="table-wrap" id="dist-mgn" style="display:none;">
@@ -618,8 +618,8 @@
 
     <ul class="tight">
       <li>
-        <strong>1. 不能将“缺失或未匹配”等同于“零值、未注册、永久存续或其他行业”：</strong>
-        合并面板 5,025 条记录中，营业收入缺失 <strong>167 条</strong>、净利润缺失 <strong>116 条</strong>、资产缺失 <strong>14 条</strong>、负债与权益各缺失 <strong>8 条</strong>（其中含 4 份因原始 <code>amount_unit</code> 缺失而按规则整行置空五项金额的报告），缺失无法区分企业实际零收入与漏报；未匹配登记信息 <strong>11 条</strong>（涉及 <code>E000081</code>、<code>E000559</code> 两家企业）不代表无照经营，登记表 998 家中 <code>exit_date</code> 为空的 <strong>949 家</strong>仅代表截至资料整理时点暂未记录退出；行业总缺失 <strong>182 条</strong>必须拆分为“未匹配年度属性表 <strong>58 条</strong>”与“已匹配属性但行业字段为空 <strong>124 条</strong>”，若缺失与企业规模或存续状态相关，行业分组与平衡面板统计还会面临非随机缺失偏差。
+        <strong>1. 不能将“缺失、未匹配或缺整期”等同于“零值、未注册、永久存续或其他行业”：</strong>
+        合并面板 5,025 条记录中，营业收入缺失 <strong>167 条</strong>、净利润缺失 <strong>116 条</strong>、资产缺失 <strong>14 条</strong>、负债与权益各缺失 <strong>8 条</strong>（其中含 4 份因原始 <code>amount_unit</code> 缺失而按规则整行置空五项金额的报告），且年度属性表中另有 <strong>277 条</strong>企业年度记录缺少整期财报，均无法区分实际零收入与漏报；未匹配登记信息 <strong>11 条</strong>（涉及 <code>E000081</code>、<code>E000559</code> 两家企业）不代表无照经营，登记表 998 家中 <code>exit_date</code> 为空的 <strong>949 家</strong>仅代表截至资料整理时点暂未记录退出；行业总缺失 <strong>182 条</strong>必须拆分为“未匹配年度属性表 <strong>58 条</strong>”与“已匹配属性但行业字段为空 <strong>124 条</strong>”，若缺失与企业规模或存续状态相关，行业分组与平衡面板统计还会面临非随机缺失偏差。
       </li>
       <li>
         <strong>2. 不能在未经原始凭证复核前采信个别微观衍生指标（如极端人均营业收入）：</strong>

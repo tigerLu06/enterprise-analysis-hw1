@@ -13,6 +13,7 @@ findings = {
         "duplicate_rows_removed": financial_stacked.height - financial_all.height,
         "registry_unmatched": registry_unmatched.height,
         "profile_unmatched": profile_unmatched.height,
+        "profile_outside_fin": profile_outside_fin.height,
         "valid_counts": valid_counts.row(0, named=True),
     },
     "distribution": {

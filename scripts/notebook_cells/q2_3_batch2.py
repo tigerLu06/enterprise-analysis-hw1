@@ -4,6 +4,7 @@ display(fin2_clean.head(10))
 print("第二批被记为缺失的单元格（按原因）：")
 display(fin2_issues.group_by("reason", "field").len().sort("reason", "field"))
 fin2_clean.write_csv(OUTPUT / "financial_batch_2_clean.csv")
+save_and_verify_parquet(fin2_clean, OUTPUT / "financial_batch_2_clean.parquet")
 
 # 两批问题日志合并另存，供第 5、7 小题回查
 financial_issues = pl.concat([fin1_issues, fin2_issues])
@@ -24,6 +25,6 @@ display(check)
 factor = {"元": 1 / 10_000, "万元": 1, "百万元": 100}
 for rid, unit, raw_value, wan_value in check.iter_rows():
     manual = float(raw_value.replace("¥", "").replace(",", "")) * factor[unit]
-    assert abs(manual - wan_value) < 1e-6, rid
+    assert abs(manual - wan_value) < 1e-9, rid
     print(f"{rid}: {raw_value} {unit} → 手算 {manual:.4f} 万元，"
           f"清洗结果 {wan_value:.4f} 万元 ✓")

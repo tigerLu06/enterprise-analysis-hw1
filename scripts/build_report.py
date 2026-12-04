@@ -733,8 +733,8 @@ def main():
 
     <ul class="tight">
       <li>
-        <strong>1. 不能将“缺失或未匹配”等同于“零值、未注册、永久存续或其他行业”：</strong>
-        合并面板 {ct['records']:,} 条记录中，营业收入缺失 <strong>{ct['revenue_missing']} 条</strong>、净利润缺失 <strong>{ct['net_profit_missing']} 条</strong>、资产缺失 <strong>{ct['assets_missing']} 条</strong>、负债与权益各缺失 <strong>{ct['liabilities_missing']} 条</strong>（其中含 4 份因原始 <code>amount_unit</code> 缺失而按规则整行置空五项金额的报告），缺失无法区分企业实际零收入与漏报；未匹配登记信息 <strong>{ct['registry_unmatched']} 条</strong>（涉及 <code>E000081</code>、<code>E000559</code> 两家企业）不代表无照经营，登记表 998 家中 <code>exit_date</code> 为空的 <strong>949 家</strong>仅代表截至资料整理时点暂未记录退出；行业总缺失 <strong>{ct['industry_missing']} 条</strong>必须拆分为“未匹配年度属性表 <strong>{ct['profile_unmatched']} 条</strong>”与“已匹配属性但行业字段为空 <strong>{ct['industry_null_matched']} 条</strong>”，若缺失与企业规模或存续状态相关，行业分组与平衡面板统计还会面临非随机缺失偏差。
+        <strong>1. 不能将“缺失、未匹配或缺整期”等同于“零值、未注册、永久存续或其他行业”：</strong>
+        合并面板 {ct['records']:,} 条记录中，营业收入缺失 <strong>{ct['revenue_missing']} 条</strong>、净利润缺失 <strong>{ct['net_profit_missing']} 条</strong>、资产缺失 <strong>{ct['assets_missing']} 条</strong>、负债与权益各缺失 <strong>{ct['liabilities_missing']} 条</strong>（其中含 4 份因原始 <code>amount_unit</code> 缺失而按规则整行置空五项金额的报告），且年度属性表中另有 <strong>{s['profile_outside_fin']} 条</strong>企业年度记录缺少整期财报，均无法区分实际零收入与漏报；未匹配登记信息 <strong>{ct['registry_unmatched']} 条</strong>（涉及 <code>E000081</code>、<code>E000559</code> 两家企业）不代表无照经营，登记表 998 家中 <code>exit_date</code> 为空的 <strong>949 家</strong>仅代表截至资料整理时点暂未记录退出；行业总缺失 <strong>{ct['industry_missing']} 条</strong>必须拆分为“未匹配年度属性表 <strong>{ct['profile_unmatched']} 条</strong>”与“已匹配属性但行业字段为空 <strong>{ct['industry_null_matched']} 条</strong>”，若缺失与企业规模或存续状态相关，行业分组与平衡面板统计还会面临非随机缺失偏差。
       </li>
       <li>
         <strong>2. 不能在未经原始凭证复核前采信个别微观衍生指标（如极端人均营业收入）：</strong>

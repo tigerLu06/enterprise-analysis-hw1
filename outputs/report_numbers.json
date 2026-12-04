@@ -6,6 +6,7 @@
     "duplicate_rows_removed": 1655,
     "registry_unmatched": 11,
     "profile_unmatched": 58,
+    "profile_outside_fin": 277,
     "valid_counts": {
       "profit_margin": 4707,
       "debt_ratio": 4960,
@@ -17,10 +18,10 @@
     "revenue": {
       "report_year": "2019—2024",
       "n": 4858,
-      "mean": 6662.02961506793,
-      "median": 3589.0299999999997,
+      "mean": 6662.0296150679305,
+      "median": 3589.03,
       "std": 19063.661842010588,
-      "q1": 1861.185,
+      "q1": 1861.1850000000002,
       "q3": 7213.08,
       "min": 0.0,
       "max": 595413.0

@@ -2,14 +2,14 @@ MISSING_FIELDS = [*AMOUNTS, "employees", "industry"]
 
 
 def coverage_stats(df):
-    """记录数、企业数、各字段缺失数，并区分未匹配与已匹配但为空。"""
+    """记录数、企业数、各字段缺失数，并按 04-3 第 31 页区分未匹配（null）与已匹配但字段为空。"""
     return df.select(
         pl.len().alias("records"),
         col("firm_id").n_unique().alias("firms"),
         *[col(c).null_count().alias(f"{c}_missing") for c in MISSING_FIELDS],
-        (~col("registry_matched")).sum().alias("registry_unmatched"),
-        (~col("profile_matched")).sum().alias("profile_unmatched"),
-        (col("profile_matched") & col("industry").is_null()).sum()
+        col("registry_matched").is_null().sum().alias("registry_unmatched"),
+        col("profile_matched").is_null().sum().alias("profile_unmatched"),
+        (col("profile_matched").fill_null(False) & col("industry").is_null()).sum()
         .alias("industry_null_matched"),
     )
 

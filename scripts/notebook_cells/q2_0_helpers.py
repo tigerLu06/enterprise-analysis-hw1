@@ -8,12 +8,31 @@ def read_text_table(path):
 
 
 def diagnose(df, name):
-    """读入诊断：行列数、字段类型、前 10 行和空值情况。"""
-    print(f"【{name}】{df.height} 行 × {df.width} 列")
+    """读入诊断（04-3）：列名检查、行列数、类型、头尾预览、空值与原始占位符预检。"""
+    bad_cols = [c for c in df.columns if c == "" or c != c.strip()]
+    print(f"【{name}】{df.height} 行 × {df.width} 列 | 无名或带空白列名：{bad_cols}")
+    assert not bad_cols, f"{name} 存在无名列或首尾空白列名：{bad_cols}"
     print("字段类型：", {k: str(v) for k, v in df.schema.items()})
     display(df.head(10))
-    print("各列空值数：")
+    display(df.tail(5))
+    print("原始空值数（null_count）：")
     display(df.null_count())
+    # 整理前预检：首尾空白、全角字符、文本缺失占位符分布
+    precheck = pl.DataFrame([
+        {"column": c,
+         "edge_spaces": int((col_s != col_s.str.strip_chars()).sum()),
+         "fullwidth_chars": int((col_s != col_s.str.normalize("NFKC")).sum()),
+         "placeholder_tokens": int(
+             col_s.str.strip_chars().str.to_lowercase().is_in(BLANK_TEXT).sum()
+         )}
+        for c in df.columns for col_s in [df[c]]
+    ])
+    print("原始文本预检（首尾空白 / 全角字符 / 缺失占位符）：")
+    display(precheck.filter(
+        (col("edge_spaces") > 0)
+        | (col("fullwidth_chars") > 0)
+        | (col("placeholder_tokens") > 0)
+    ))
 
 
 def tidy_text(df):
@@ -53,13 +72,31 @@ def show_text_changes(before, after, keys):
     return pl.concat(frames)
 
 
-def failed_casts(text_df, typed_df, columns, keys):
-    """列出非空原值在类型转换后变为空值的记录。"""
-    frames = [
-        text_df.filter(text_df[c].is_not_null() & typed_df[c].is_null())
+def verify_strict_cast(text_df, probe_df, columns, keys, label):
+    """按 04-3 第 16 页核验类型转换：先列出无法转换的非空原值，非空即停止，
+    并逐格核对转换后缺失位置与整理后文本完全一致（不静默吞错）。"""
+    bad = pl.concat([
+        text_df.filter(text_df[c].is_not_null() & probe_df[c].is_null())
         .select(*keys, pl.lit(c).alias("column"), col(c).alias("raw_value"))
-        for c in columns]
-    return pl.concat(frames)
+        for c in columns])
+    print(f"{label}——非空原值无法转换：{bad.height} 个")
+    display(bad)
+    if not bad.is_empty():
+        raise ValueError(f"{label}存在无法解析的非空原值：停止计算并核查来源")
+    expected_null = text_df.select(pl.col(columns).is_null())
+    actual_null = probe_df.select(pl.col(columns).is_null())
+    assert actual_null.equals(expected_null), f"{label}转换前后缺失位置不一致"
+    assert probe_df.height == text_df.height
+    return bad
+
+
+def check_code_format(df, column, pattern, name):
+    """检查编号格式（04-3 第 11、18、28 页编码形式核查）。"""
+    bad = df.filter(col(column).is_null() | ~col(column).str.contains(pattern))
+    print(f"{name}：{column} 格式不符（期望 {pattern}）{bad.height} 行")
+    if bad.height:
+        display(bad)
+    return bad.is_empty()
 
 
 def check_key(df, keys, name):
@@ -73,3 +110,11 @@ def check_key(df, keys, name):
     if dup.height:
         display(dup.sort(keys))
     return empty.is_empty() and dup.is_empty()
+
+
+def save_and_verify_parquet(df, path):
+    """按 04-2 P12 与 04-3 第 35 页：保存 Parquet 后立即读回核对 schema 与全部值。"""
+    df.write_parquet(path)
+    reloaded = pl.read_parquet(path)
+    assert reloaded.schema == df.schema, f"{path} 读回 schema 不一致"
+    assert reloaded.equals(df), f"{path} 读回内容不一致"

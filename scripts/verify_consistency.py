@@ -41,6 +41,8 @@ def main():
     panel = pl.read_parquet(OUTPUT / "firm_year_metrics.parquet")
     assert panel.height == 5025
     assert panel["firm_id"].n_unique() == 1000
+    assert panel["registry_matched"].null_count() == 11
+    assert panel["profile_matched"].null_count() == 58
 
     nb_outputs_text = "\n".join(
         "".join(o.get("text", []))
