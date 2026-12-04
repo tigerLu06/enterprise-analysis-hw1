@@ -1,0 +1,8 @@
+year,records,firms,revenue_missing,net_profit_missing,assets_missing,liabilities_missing,equity_missing,employees_missing,industry_missing,registry_unmatched,profile_unmatched,industry_null_matched
+2019,753,753,21,20,4,1,1,1,19,2,0,19
+2020,787,787,31,16,2,2,2,3,22,2,2,20
+2021,812,812,20,17,0,0,0,0,29,2,9,20
+2022,845,845,23,11,0,0,0,0,32,2,12,20
+2023,907,907,39,29,5,4,4,0,40,2,18,22
+2024,921,921,33,23,3,1,1,4,40,1,17,23
+合计,5025,1000,167,116,14,8,8,8,182,11,58,124

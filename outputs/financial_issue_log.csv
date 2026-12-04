@@ -1,0 +1,47 @@
+source_file,report_id,field,raw_value,reason
+financial_batch_1.csv,REP-E000329-2019-1,revenue,8592.51,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000111-2020-1,revenue,3118.78,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000329-2019-1,net_profit,727.12,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000111-2020-1,net_profit,556.79,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000329-2019-1,assets,10875.29,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000111-2020-1,assets,6039.81,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000329-2019-1,liabilities,10090.39,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000111-2020-1,liabilities,5055.35,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000329-2019-1,equity,784.9,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000111-2020-1,equity,984.46,金额单位缺失或无法确认
+financial_batch_1.csv,REP-E000685-2019-1,assets,-2440.1,取值为负
+financial_batch_1.csv,REP-E000633-2019-1,assets,-990.2,取值为负
+financial_batch_1.csv,REP-E000214-2019-1,assets,-12478.91,取值为负
+financial_batch_1.csv,REP-E000731-2020-1,employees,-5,员工数为负或非整数
+financial_batch_1.csv,REP-E000250-2020-1,employees,9055.38,员工数为负或非整数
+financial_batch_1.csv,REP-E000231-2019-1,employees,17.5,员工数为负或非整数
+financial_batch_1.csv,REP-E000105-2020-1,employees,17.5,员工数为负或非整数
+financial_batch_1.csv,REP-E000250-2020-1,assets,836,会计恒等式差额超过 0.03 万元
+financial_batch_1.csv,REP-E000250-2020-1,liabilities,2918.77,会计恒等式差额超过 0.03 万元
+financial_batch_1.csv,REP-E000250-2020-1,equity,6136.61,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000710-2023-1,revenue,,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000489-2024-1,revenue,13420800,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000710-2023-1,net_profit,3987700,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000489-2024-1,net_profit,4471200,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000710-2023-1,assets,15731500,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000489-2024-1,assets,12417800,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000710-2023-1,liabilities,9619700,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000489-2024-1,liabilities,4667600,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000710-2023-1,equity,6111800,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000489-2024-1,equity,7750200,金额单位缺失或无法确认
+financial_batch_2.xlsx,REP-E000503-2023-1,assets,-54355400,取值为负
+financial_batch_2.xlsx,REP-E000448-2024-1,assets,-68765700,取值为负
+financial_batch_2.xlsx,REP-E000360-2024-1,assets,-79473500,取值为负
+financial_batch_2.xlsx,REP-E000899-2024-1,employees,-5,员工数为负或非整数
+financial_batch_2.xlsx,REP-E000694-2024-1,employees,17.5,员工数为负或非整数
+financial_batch_2.xlsx,REP-E000062-2024-1,employees,17.5,员工数为负或非整数
+financial_batch_2.xlsx,REP-E000054-2024-1,employees,-5,员工数为负或非整数
+financial_batch_2.xlsx,REP-E000263-2023-1,assets,602,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000248-2023-1,assets,473,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000152-2023-1,assets,14376199,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000263-2023-1,liabilities,11159000,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000248-2023-1,liabilities,258957400,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000152-2023-1,liabilities,3799000,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000263-2023-1,equity,3161300,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000248-2023-1,equity,59050100,会计恒等式差额超过 0.03 万元
+financial_batch_2.xlsx,REP-E000152-2023-1,equity,10567200,会计恒等式差额超过 0.03 万元

@@ -1,0 +1,109 @@
+{
+  "sample": {
+    "reports": 5025,
+    "firms": 1000,
+    "stacked_rows": 6680,
+    "duplicate_rows_removed": 1655,
+    "registry_unmatched": 11,
+    "profile_unmatched": 58,
+    "valid_counts": {
+      "profit_margin": 4707,
+      "debt_ratio": 4960,
+      "revenue_per_employee": 4799,
+      "revenue_growth": 3572
+    }
+  },
+  "distribution": {
+    "revenue": {
+      "report_year": "2019—2024",
+      "n": 4858,
+      "mean": 6662.02961506793,
+      "median": 3589.0299999999997,
+      "std": 19063.661842010588,
+      "q1": 1861.185,
+      "q3": 7213.08,
+      "min": 0.0,
+      "max": 595413.0
+    },
+    "margin": {
+      "report_year": "2019—2024",
+      "n": 4707,
+      "mean": 0.08245621907297943,
+      "median": 0.08057499386484818,
+      "std": 0.1698376722328989,
+      "q1": -0.02699919707033787,
+      "q3": 0.18804688601912412,
+      "min": -0.5283429560715696,
+      "max": 2.5
+    },
+    "revenue_mean_over_median": 1.8562200970925098,
+    "margin_negative_n": 1429,
+    "margin_negative_share": 0.30359039728064585,
+    "revenue_zero_n": 46,
+    "margin_eq_2_5": [
+      "REP-E000021-2022-1",
+      "REP-E000022-2022-1",
+      "REP-E000023-2022-1"
+    ]
+  },
+  "industry_example": {
+    "year": 2022,
+    "industry": "服务业",
+    "firms": 186,
+    "mean_margin": 0.10162339639866722,
+    "aggregate_margin": 0.05908026527850084,
+    "net_profit_sum": 93781.81,
+    "revenue_sum": 1587362.71,
+    "top_firm": "E000002",
+    "top_revenue": 595413.0,
+    "top_net_profit": 735.28,
+    "top_margin": 0.0012349075347699832,
+    "top_share": 0.3750957460755771,
+    "aggregate_without_top": 0.09380166057007061,
+    "mean_without_top": 0.10216603687901263,
+    "largest_gap_group": {
+      "report_year": 2020,
+      "industry": "制造业",
+      "mean_margin": 0.07506707038091,
+      "aggregate_margin": 0.11801422246577528,
+      "aggregate_minus_mean": 0.042947152084865284
+    }
+  },
+  "scope_example": {
+    "year_pair": "2020→2021",
+    "year": 2021,
+    "full_n_prev": 756,
+    "full_n_cur": 792,
+    "full_mean_prev": 6345.809947089948,
+    "full_mean_cur": 6330.947058080807,
+    "balanced_n": 687,
+    "balanced_mean_prev": 6353.986710334789,
+    "balanced_mean_cur": 6577.864337700145,
+    "only_prev_n": 69,
+    "only_prev_mean": 6264.397826086957,
+    "only_cur_n": 105,
+    "only_cur_mean": 4715.40257142857,
+    "full_diff": -14.862889009140417,
+    "balanced_diff": 223.8776273653566,
+    "scope_gap": -238.74051637449702
+  },
+  "coverage_total": {
+    "year": "合计",
+    "records": 5025,
+    "firms": 1000,
+    "revenue_missing": 167,
+    "net_profit_missing": 116,
+    "assets_missing": 14,
+    "liabilities_missing": 8,
+    "equity_missing": 8,
+    "employees_missing": 8,
+    "industry_missing": 182,
+    "registry_unmatched": 11,
+    "profile_unmatched": 58,
+    "industry_null_matched": 124
+  },
+  "spot_check": {
+    "loss": "REP-E000157-2024-1",
+    "top": "REP-E000002-2022-1"
+  }
+}
