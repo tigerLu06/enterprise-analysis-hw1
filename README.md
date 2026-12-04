@@ -34,10 +34,11 @@ enterprise-analysis-hw1/
 3. 在项目根目录运行 Notebook（重启内核并全部运行）：
 
    ```bash
-   .venv/bin/python -m jupyter nbconvert --to notebook --execute --inplace 第一题-企业经营分析.ipynb
+   .venv/bin/python -m nbconvert --to notebook --execute --inplace 第一题-企业经营分析.ipynb
    ```
 
-4. 生成 HTML 报告：`.venv/bin/python scripts/build_report.py`，输出 `outputs/report/企业经营分析报告.html`。
+4. 生成独立 HTML 报告：`.venv/bin/python scripts/build_report.py`，输出 `outputs/report/企业经营分析报告.html`。
+5. 运行一致性核验：`.venv/bin/python scripts/verify_consistency.py`。
 
 ## 原始数据登记
 

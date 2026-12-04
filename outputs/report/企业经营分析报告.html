@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2019—2024 年企业经营分析报告 · 经济金融机器学习第一题</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #1a2433;
+    --muted: #5a677a;
+    --line: #e2e8f0;
+    --brand: #1e4e8c;
+    --brand-soft: #eaf1fb;
+    --accent: #c85a17;
+    --accent-soft: #fdf2eb;
+    --pos: #157347;
+    --neg: #b42318;
+    --warn-bg: #fff9eb;
+    --warn-border: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+                 "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.68;
+    font-size: 15px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #143563 0%, #1e4e8c 65%, #2b6cb0 100%);
+    color: #fff;
+    padding: 40px 24px 32px;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    margin-bottom: 12px;
+  }
+  header.hero h1 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  header.hero p.sub {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    max-width: 820px;
+    font-size: 15px;
+  }
+  nav.top-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top-nav .nav-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 13.5px;
+  }
+  nav.top-nav a {
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  nav.top-nav a:hover {
+    background: var(--brand-soft);
+  }
+  main {
+    max-width: 1120px;
+    margin: 26px auto 60px;
+    padding: 0 24px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+  .kpi-label {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-val {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-foot {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  section.panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px 30px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  }
+  .sec-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  section.panel h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    color: var(--ink);
+  }
+  section.panel h3 {
+    margin: 22px 0 10px;
+    font-size: 16.5px;
+    color: var(--ink);
+  }
+  .callout {
+    background: var(--brand-soft);
+    border-left: 4px solid var(--brand);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0 18px;
+  }
+  .callout.warn {
+    background: var(--warn-bg);
+    border-left-color: var(--warn-border);
+  }
+  .callout strong {
+    color: var(--ink);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: start;
+    margin-top: 16px;
+  }
+  @media (max-width: 860px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  figure {
+    margin: 0;
+    background: #fafbfd;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+  }
+  figcaption {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-top: 8px;
+    text-align: center;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.8px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 600;
+    color: #334155;
+  }
+  td.num, th.num {
+    text-align: right;
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+  tr.highlight-row td {
+    background: #eef5ff;
+    font-weight: 600;
+  }
+  tr.sub-row td {
+    background: #fcfcfd;
+    color: var(--muted);
+  }
+  .pos { color: var(--pos); font-weight: 600; }
+  .neg { color: var(--neg); font-weight: 600; }
+  .unit-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin: 12px 0 8px;
+    font-size: 13px;
+  }
+  .toolbar select, .toolbar button {
+    padding: 5px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .toolbar button.active {
+    background: var(--brand);
+    color: #fff;
+    border-color: var(--brand);
+  }
+  details {
+    margin-top: 16px;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--brand);
+    font-size: 14px;
+  }
+  ul.tight li {
+    margin-bottom: 8px;
+  }
+  footer {
+    max-width: 1120px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+    font-size: 12.5px;
+    color: var(--muted);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="badge">《经济金融机器学习》个人综合作业 · 第一题独立分析报告</div>
+    <h1>2019—2024 年企业经营表现、口径比较与数据局限分析</h1>
+    <p class="sub">
+      基于两批财报（原始拼接 6,680 行，去重后 5,025 份企业年度报告，覆盖 1,000 家企业）与登记、年度属性表的清洗与连接结果。所有金额统一为<strong>万元</strong>，利润率等比率以<strong>小数</strong>表示；数据为课程合成教学样本，仅作统计规律与方法论辨析，不作因果推断或真实市场预测。
+    </p>
+  </div>
+</header>
+
+<nav class="top-nav">
+  <div class="nav-inner">
+    <a href="#q1">一、经营表现（分布特征）</a>
+    <a href="#q2">二、指标算法与简表一</a>
+    <a href="#q3">三、样本范围与简表二</a>
+    <a href="#q4">四、数据局限与边界</a>
+    <a href="#appendix">附：全量明细表与清洗核验</a>
+  </div>
+</nav>
+
+<main>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">企业年度面板规模（2019—2024）</div>
+      <div class="kpi-val">5,025 条 / 1,000 家</div>
+      <div class="kpi-foot">跨批删除完全一致重复副本 1,655 行；企业年度键唯一</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">六年营业收入：均值 vs 中位数</div>
+      <div class="kpi-val">6,662.03 vs 3,589.03</div>
+      <div class="kpi-foot">单位：万元（n = 4,858）；均值/中位数 = 1.86，显著右偏</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">六年利润率中位数 / 亏损占比</div>
+      <div class="kpi-val">0.0806 / 30.36%</div>
+      <div class="kpi-foot">小数口径（n = 4,707）；均值 0.0825，负值 1,429 条</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">算法与样本范围核心反差</div>
+      <div class="kpi-val">-0.0425 | -14.86 vs +223.88</div>
+      <div class="kpi-foot">左：2022 服务业汇总减算术利润率；右：2020→2021 全样本 vs 平衡样本收入变化（万元）</div>
+    </div>
+  </div>
+
+  <!-- 问题一 -->
+  <section class="panel" id="q1">
+    <span class="sec-tag">问题一 · 经营表现</span>
+    <h2>营业收入强右偏长尾，利润率围绕 8% 对称集中但约三成亏损</h2>
+    <div class="callout">
+      <strong>核心结论：</strong>2019—2024 年企业营业收入呈<strong>强烈右偏（长右尾）分布</strong>，合并均值 <strong>6,662.03 万元</strong>约为中位数 <strong>3,589.03 万元</strong>的 <strong>1.86 倍</strong>，转换至对数刻度后正收入主体近似单峰对称；利润率主体围绕中位数 <strong>0.0806</strong>（均值 <strong>0.0825</strong>）近似对称分布，但<strong>30.36%（1,429 条）处于亏损状态</strong>，且 2022 年存在 3 条利润率为 <strong>2.5000</strong> 的右端极值。
+    </div>
+
+    <p>
+      在 5,025 份去重财报中，营业收入非缺失有效样本为 <strong>4,858 条</strong>：第一、第三四分位数分别为 <strong>1,861.18 万元</strong>与 <strong>7,213.08 万元</strong>，样本标准差达 <strong>19,063.66 万元</strong>，最小值 <strong>0.00 万元</strong>（共 46 条零收入记录），最大值达 <strong>595,413.00 万元</strong>（<code>REP-E000002-2022-1</code>）。由于少数超大流水企业（如 <code>E000002</code> 六年营业收入均在 38.9 万—59.5 万万元之间）拉高了算术均值，衡量典型企业收入规模时应优先参考中位数与四分位距。
+    </p>
+    <p>
+      利润率要求 <code>营业收入 &gt; 0</code> 且净利润非缺失，有效样本为 <strong>4,707 条</strong>：<code>Q1 = -0.0270</code>、<code>Q3 = 0.1880</code>，样本标准差 <strong>0.1698</strong>，最小值 <strong>-0.5283</strong>，最大值 <strong>2.5000</strong>。抽查最大亏损报告 <code>REP-E000157-2024-1</code>（营业收入 85,432.90 万元、净利润 -24,975.42 万元）与最高收入报告 <code>REP-E000002-2022-1</code>（营业收入 595,413.00 万元、净利润 735.28 万元）回查原表均满足会计恒等式且六年序列连续，应予保留并在汇总分析中关注权重结构。
+    </p>
+
+    <div class="two-col">
+      <figure>
+        <img src="./assets/q5_distribution.png" alt="营业收入与利润率直方图和箱形图">
+        <figcaption>图 1　2019—2024 年合并样本营业收入（万元）与利润率（小数）直方图及箱形图</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/q5_revenue_log_hist.png" alt="营业收入对数刻度直方图">
+        <figcaption>图 2　正营业收入样本在对数刻度（等比对数分箱）下呈单峰近似对称分布，右侧孤立柱为 E000002</figcaption>
+      </figure>
+    </div>
+
+    <details>
+      <summary>展开查看：2019—2024 分年度及合并分布统计表（样本标准差分母 n − 1，线性插值四分位数）</summary>
+      <div class="toolbar">
+        <button type="button" class="active" onclick="switchDist('rev', this)">营业收入（万元）</button>
+        <button type="button" onclick="switchDist('mgn', this)">利润率（小数）</button>
+      </div>
+      <div class="table-wrap" id="dist-rev">
+        <table>
+          <thead>
+            <tr>
+              <th>年度</th><th class="num">有效记录数 n</th><th class="num">均值（万元）</th>
+              <th class="num">中位数（万元）</th><th class="num">样本标准差</th>
+              <th class="num">Q1（万元）</th><th class="num">Q3（万元）</th>
+              <th class="num">最小值</th><th class="num">最大值（万元）</th>
+            </tr>
+          </thead>
+          <tbody><tr class=''><td>2019</td><td class='num'>732</td><td class='num'>5,895.68</td><td class='num'>3,181.28</td><td class='num'>16,175.54</td><td class='num'>1,631.73</td><td class='num'>6,226.34</td><td class='num'>0.00</td><td class='num'>389,379.00</td></tr>
+<tr class=''><td>2020</td><td class='num'>756</td><td class='num'>6,345.81</td><td class='num'>3,368.61</td><td class='num'>19,331.51</td><td class='num'>1,679.37</td><td class='num'>6,740.27</td><td class='num'>0.00</td><td class='num'>484,735.50</td></tr>
+<tr class=''><td>2021</td><td class='num'>792</td><td class='num'>6,330.95</td><td class='num'>3,511.84</td><td class='num'>18,255.63</td><td class='num'>1,792.68</td><td class='num'>7,058.58</td><td class='num'>0.00</td><td class='num'>467,044.50</td></tr>
+<tr class=''><td>2022</td><td class='num'>822</td><td class='num'>6,866.06</td><td class='num'>3,586.49</td><td class='num'>22,259.21</td><td class='num'>1,955.45</td><td class='num'>7,205.22</td><td class='num'>0.00</td><td class='num'>595,413.00</td></tr>
+<tr class=''><td>2023</td><td class='num'>868</td><td class='num'>7,057.68</td><td class='num'>3,976.76</td><td class='num'>18,139.62</td><td class='num'>2,060.33</td><td class='num'>7,580.33</td><td class='num'>0.00</td><td class='num'>469,008.00</td></tr>
+<tr class=''><td>2024</td><td class='num'>888</td><td class='num'>7,282.65</td><td class='num'>3,978.40</td><td class='num'>19,432.42</td><td class='num'>2,039.68</td><td class='num'>8,195.11</td><td class='num'>0.00</td><td class='num'>519,351.00</td></tr>
+<tr class='highlight-row'><td>2019—2024</td><td class='num'>4,858</td><td class='num'>6,662.03</td><td class='num'>3,589.03</td><td class='num'>19,063.66</td><td class='num'>1,861.18</td><td class='num'>7,213.08</td><td class='num'>0.00</td><td class='num'>595,413.00</td></tr></tbody>
+        </table>
+      </div>
+      <div class="table-wrap" id="dist-mgn" style="display:none;">
+        <table>
+          <thead>
+            <tr>
+              <th>年度</th><th class="num">有效记录数 n</th><th class="num">均值（小数）</th>
+              <th class="num">中位数（小数）</th><th class="num">样本标准差</th>
+              <th class="num">Q1（小数）</th><th class="num">Q3（小数）</th>
+              <th class="num">最小值</th><th class="num">最大值</th>
+            </tr>
+          </thead>
+          <tbody><tr class=''><td>2019</td><td class='num'>708</td><td class='num'>0.0774</td><td class='num'>0.0797</td><td class='num'>0.1555</td><td class='num'>-0.0345</td><td class='num'>0.1801</td><td class='num'>-0.3530</td><td class='num'>0.5774</td></tr>
+<tr class=''><td>2020</td><td class='num'>734</td><td class='num'>0.0725</td><td class='num'>0.0736</td><td class='num'>0.1609</td><td class='num'>-0.0376</td><td class='num'>0.1879</td><td class='num'>-0.5283</td><td class='num'>0.6141</td></tr>
+<tr class=''><td>2021</td><td class='num'>770</td><td class='num'>0.0905</td><td class='num'>0.0898</td><td class='num'>0.1682</td><td class='num'>-0.0258</td><td class='num'>0.1978</td><td class='num'>-0.4732</td><td class='num'>0.6153</td></tr>
+<tr class=''><td>2022</td><td class='num'>803</td><td class='num'>0.0918</td><td class='num'>0.0824</td><td class='num'>0.2158</td><td class='num'>-0.0203</td><td class='num'>0.1952</td><td class='num'>-0.4147</td><td class='num'>2.5000</td></tr>
+<tr class=''><td>2023</td><td class='num'>834</td><td class='num'>0.0769</td><td class='num'>0.0754</td><td class='num'>0.1534</td><td class='num'>-0.0270</td><td class='num'>0.1799</td><td class='num'>-0.3800</td><td class='num'>0.6301</td></tr>
+<tr class=''><td>2024</td><td class='num'>858</td><td class='num'>0.0845</td><td class='num'>0.0873</td><td class='num'>0.1555</td><td class='num'>-0.0133</td><td class='num'>0.1891</td><td class='num'>-0.3963</td><td class='num'>0.5639</td></tr>
+<tr class='highlight-row'><td>2019—2024</td><td class='num'>4,707</td><td class='num'>0.0825</td><td class='num'>0.0806</td><td class='num'>0.1698</td><td class='num'>-0.0270</td><td class='num'>0.1880</td><td class='num'>-0.5283</td><td class='num'>2.5000</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 问题二 + 简表一 -->
+  <section class="panel" id="q2">
+    <span class="sec-tag">问题二 · 指标算法与对比简表一</span>
+    <h2>等权算术平均 vs 收入加权汇总比率：头部规模企业主导汇总比率</h2>
+    <div class="callout">
+      <strong>核心结论（以 2022 年服务业为例）：</strong>同一批 <strong>186 家</strong>利润率有效企业中，<strong>算术平均利润率为 0.1016</strong>（10.16%），而<strong>汇总比率利润率仅为 0.0591</strong>（5.91%），相差 <strong>-0.0425</strong>（低 4.25 个百分点）。根源在于汇总比率按营业收入加权：组内第 1 大企业 <code>E000002</code> 独占全组 <strong>37.51%</strong> 的营业收入，但利润率仅 <strong>0.0012</strong>，单家企业即把行业汇总比率拉低 3.47 个百分点。
+    </div>
+
+    <h3>简表一：2022 年服务业利润率算法对比及头部企业敏感性表</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>统计口径 / 样本子集</th>
+            <th class="num">有效企业数（家）</th>
+            <th class="num">营业收入合计（万元）</th>
+            <th class="num">净利润合计（万元）</th>
+            <th class="num">算术平均利润率（小数）</th>
+            <th class="num">汇总比率利润率（小数）</th>
+            <th class="num">算法差值（汇总 − 算术）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>2022 年服务业（全部有效企业）</td>
+            <td class="num">186</td>
+            <td class="num">1,587,362.71</td>
+            <td class="num">93,781.81</td>
+            <td class="num">0.1016</td>
+            <td class="num">0.0591</td>
+            <td class="num neg">-0.0425</td>
+          </tr>
+          <tr class="sub-row">
+            <td>其中：组内最大收入企业 <code>E000002</code>（占组内收入 37.51%）</td>
+            <td class="num">1</td>
+            <td class="num">595,413.00</td>
+            <td class="num">735.28</td>
+            <td class="num">0.0012</td>
+            <td class="num">0.0012</td>
+            <td class="num">0.0000</td>
+          </tr>
+          <tr>
+            <td>对照：剔除 <code>E000002</code> 后的其余企业</td>
+            <td class="num">185</td>
+            <td class="num">991,949.71</td>
+            <td class="num">93,046.53</td>
+            <td class="num">0.1022</td>
+            <td class="num">0.0938</td>
+            <td class="num neg">-0.0084</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="unit-note">注：算术平均利润率 = 各企业（净利润 ÷ 营业收入）的简单平均；汇总比率利润率 = 组内净利润合计 ÷ 组内营业收入合计。比率以小数保存。</p>
+
+    <p>
+      <strong>机制解释：</strong>设企业 <i>i</i> 的营业收入为 <i>R<sub>i</sub></i>、个体利润率为 <i>m<sub>i</sub></i> = <i>π<sub>i</sub></i> / <i>R<sub>i</sub></i>，则汇总比率 ∑<i>π<sub>i</sub></i> / ∑<i>R<sub>i</sub></i> = ∑[(<i>R<sub>i</sub></i> / ∑<i>R<sub>j</sub></i>) · <i>m<sub>i</sub></i>] 是以营业收入份额为权重的加权平均。在 2022 年服务业中，<code>E000002</code> 营业收入达 <strong>595,413.00 万元</strong>、净利润仅 <strong>735.28 万元</strong>，高收入权重乘以近乎零的利润率，使全行业汇总比率远低于普通企业的平均水平；同组内 <code>E000022</code> 利润率虽达 2.5000，但因营业收入仅 2,055.48 万元（权重 0.13%），只推高算术平均而不影响汇总比率。反向例子是 <strong>2020 年制造业</strong>（全样本差值绝对值最大组），因头部大企业高盈利，汇总比率（<strong>0.1180</strong>）反而比算术平均（<strong>0.0751</strong>）高出 <strong>+0.0429</strong>。
+    </p>
+
+    <details>
+      <summary>展开查看与筛选：2019—2024 全部 24 个“年度 × 已知行业”利润率对比表</summary>
+      <div class="toolbar">
+        <label>按行业筛选：
+          <select id="ind-filter" onchange="filterIndustry()">
+            <option value="ALL">全部行业（24 组）</option>
+            <option value="服务业">服务业</option>
+            <option value="制造业">制造业</option>
+            <option value="信息业">信息业</option>
+            <option value="商贸业">商贸业</option>
+          </select>
+        </label>
+      </div>
+      <div class="table-wrap">
+        <table id="ind-table">
+          <thead>
+            <tr>
+              <th>年度</th><th>行业</th><th class="num">有效企业数</th>
+              <th class="num">算术平均利润率</th><th class="num">汇总比率利润率</th>
+              <th class="num">汇总 − 算术</th><th class="num">净利润合计（万元）</th>
+              <th class="num">营业收入合计（万元）</th>
+            </tr>
+          </thead>
+          <tbody><tr data-year='2019' data-ind='信息业' class=''><td>2019</td><td>信息业</td><td class='num'>173</td><td class='num'>0.0733</td><td class='num'>0.0597</td><td class='num neg'>-0.0136</td><td class='num'>58,319.25</td><td class='num'>976,303.05</td></tr>
+<tr data-year='2019' data-ind='制造业' class=''><td>2019</td><td>制造业</td><td class='num'>168</td><td class='num'>0.0531</td><td class='num'>0.0250</td><td class='num neg'>-0.0281</td><td class='num'>20,521.89</td><td class='num'>819,837.80</td></tr>
+<tr data-year='2019' data-ind='商贸业' class=''><td>2019</td><td>商贸业</td><td class='num'>175</td><td class='num'>0.0861</td><td class='num'>0.0963</td><td class='num pos'>+0.0103</td><td class='num'>99,497.56</td><td class='num'>1,032,900.67</td></tr>
+<tr data-year='2019' data-ind='服务业' class=''><td>2019</td><td>服务业</td><td class='num'>175</td><td class='num'>0.0978</td><td class='num'>0.0684</td><td class='num neg'>-0.0294</td><td class='num'>84,389.43</td><td class='num'>1,233,884.63</td></tr>
+<tr data-year='2020' data-ind='信息业' class=''><td>2020</td><td>信息业</td><td class='num'>179</td><td class='num'>0.0671</td><td class='num'>0.0692</td><td class='num pos'>+0.0021</td><td class='num'>78,046.76</td><td class='num'>1,128,521.46</td></tr>
+<tr data-year='2020' data-ind='制造业' class=''><td>2020</td><td>制造业</td><td class='num'>178</td><td class='num'>0.0751</td><td class='num'>0.1180</td><td class='num pos'>+0.0429</td><td class='num'>111,003.42</td><td class='num'>940,593.58</td></tr>
+<tr data-year='2020' data-ind='商贸业' class=''><td>2020</td><td>商贸业</td><td class='num'>182</td><td class='num'>0.0782</td><td class='num'>0.0683</td><td class='num neg'>-0.0098</td><td class='num'>75,676.27</td><td class='num'>1,107,442.75</td></tr>
+<tr data-year='2020' data-ind='服务业' class=''><td>2020</td><td>服务业</td><td class='num'>175</td><td class='num'>0.0667</td><td class='num'>0.0357</td><td class='num neg'>-0.0310</td><td class='num'>48,339.51</td><td class='num'>1,355,621.44</td></tr>
+<tr data-year='2021' data-ind='信息业' class=''><td>2021</td><td>信息业</td><td class='num'>181</td><td class='num'>0.1183</td><td class='num'>0.0815</td><td class='num neg'>-0.0368</td><td class='num'>88,462.84</td><td class='num'>1,085,818.63</td></tr>
+<tr data-year='2021' data-ind='制造业' class=''><td>2021</td><td>制造业</td><td class='num'>184</td><td class='num'>0.0750</td><td class='num'>0.0965</td><td class='num pos'>+0.0215</td><td class='num'>95,425.63</td><td class='num'>989,093.68</td></tr>
+<tr data-year='2021' data-ind='商贸业' class=''><td>2021</td><td>商贸业</td><td class='num'>187</td><td class='num'>0.0872</td><td class='num'>0.0970</td><td class='num pos'>+0.0098</td><td class='num'>110,035.24</td><td class='num'>1,133,806.51</td></tr>
+<tr data-year='2021' data-ind='服务业' class=''><td>2021</td><td>服务业</td><td class='num'>190</td><td class='num'>0.0861</td><td class='num'>0.0580</td><td class='num neg'>-0.0280</td><td class='num'>86,540.67</td><td class='num'>1,490,919.90</td></tr>
+<tr data-year='2022' data-ind='信息业' class=''><td>2022</td><td>信息业</td><td class='num'>197</td><td class='num'>0.1007</td><td class='num'>0.1328</td><td class='num pos'>+0.0321</td><td class='num'>167,557.12</td><td class='num'>1,261,726.74</td></tr>
+<tr data-year='2022' data-ind='制造业' class=''><td>2022</td><td>制造业</td><td class='num'>192</td><td class='num'>0.0960</td><td class='num'>0.0936</td><td class='num neg'>-0.0023</td><td class='num'>105,256.71</td><td class='num'>1,124,393.60</td></tr>
+<tr data-year='2022' data-ind='商贸业' class=''><td>2022</td><td>商贸业</td><td class='num'>198</td><td class='num'>0.0804</td><td class='num'>0.0930</td><td class='num pos'>+0.0126</td><td class='num'>124,298.10</td><td class='num'>1,337,023.44</td></tr>
+<tr data-year='2022' data-ind='服务业' class='highlight-row'><td>2022</td><td>服务业</td><td class='num'>186</td><td class='num'>0.1016</td><td class='num'>0.0591</td><td class='num neg'>-0.0425</td><td class='num'>93,781.81</td><td class='num'>1,587,362.71</td></tr>
+<tr data-year='2023' data-ind='信息业' class=''><td>2023</td><td>信息业</td><td class='num'>198</td><td class='num'>0.0676</td><td class='num'>0.0516</td><td class='num neg'>-0.0160</td><td class='num'>69,558.13</td><td class='num'>1,348,849.18</td></tr>
+<tr data-year='2023' data-ind='制造业' class=''><td>2023</td><td>制造业</td><td class='num'>195</td><td class='num'>0.0748</td><td class='num'>0.0683</td><td class='num neg'>-0.0065</td><td class='num'>82,070.36</td><td class='num'>1,201,881.57</td></tr>
+<tr data-year='2023' data-ind='商贸业' class=''><td>2023</td><td>商贸业</td><td class='num'>210</td><td class='num'>0.0815</td><td class='num'>0.0850</td><td class='num pos'>+0.0035</td><td class='num'>128,177.25</td><td class='num'>1,507,825.67</td></tr>
+<tr data-year='2023' data-ind='服务业' class=''><td>2023</td><td>服务业</td><td class='num'>196</td><td class='num'>0.0793</td><td class='num'>0.0501</td><td class='num neg'>-0.0292</td><td class='num'>79,806.85</td><td class='num'>1,591,551.90</td></tr>
+<tr data-year='2024' data-ind='信息业' class=''><td>2024</td><td>信息业</td><td class='num'>198</td><td class='num'>0.0942</td><td class='num'>0.1005</td><td class='num pos'>+0.0063</td><td class='num'>142,097.94</td><td class='num'>1,413,684.04</td></tr>
+<tr data-year='2024' data-ind='制造业' class=''><td>2024</td><td>制造业</td><td class='num'>204</td><td class='num'>0.0825</td><td class='num'>0.0561</td><td class='num neg'>-0.0264</td><td class='num'>70,982.26</td><td class='num'>1,264,359.44</td></tr>
+<tr data-year='2024' data-ind='商贸业' class=''><td>2024</td><td>商贸业</td><td class='num'>211</td><td class='num'>0.0616</td><td class='num'>0.0471</td><td class='num neg'>-0.0145</td><td class='num'>69,129.27</td><td class='num'>1,467,780.40</td></tr>
+<tr data-year='2024' data-ind='服务业' class=''><td>2024</td><td>服务业</td><td class='num'>210</td><td class='num'>0.1014</td><td class='num'>0.0838</td><td class='num neg'>-0.0175</td><td class='num'>150,589.91</td><td class='num'>1,796,099.69</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 问题三 + 简表二 -->
+  <section class="panel" id="q3">
+    <span class="sec-tag">问题三 · 样本范围与对比简表二</span>
+    <h2>全样本 vs 平衡样本：新进小规模样本使 2020→2021 收入变化符号反转</h2>
+    <div class="callout">
+      <strong>核心结论（以 2020→2021 年为例）：</strong><strong>全样本</strong>下平均营业收入差额为 <strong>-14.86 万元</strong>（看似小幅萎缩），而 <strong>687 家共同企业构成的平衡样本</strong>下差额为 <strong>+223.88 万元</strong>（实则稳步增长），两种口径相差 <strong>-238.74 万元</strong>且方向完全相反。
+    </div>
+
+    <h3>简表二：2020→2021 年相邻年份平均营业收入样本范围对比及进出拆解表</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>样本范围口径</th>
+            <th class="num">2020 年企业数（家）</th>
+            <th class="num">2021 年企业数（家）</th>
+            <th class="num">2020 年均值（万元）</th>
+            <th class="num">2021 年均值（万元）</th>
+            <th class="num">本年 − 上年差额（万元）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>1. 全样本（各年营业收入非缺失全部企业）</td>
+            <td class="num">756</td>
+            <td class="num">792</td>
+            <td class="num">6,345.81</td>
+            <td class="num">6,330.95</td>
+            <td class="num neg">-14.86</td>
+          </tr>
+          <tr class="highlight-row">
+            <td>2. 平衡样本（2020 与 2021 两年均有值的共同企业）</td>
+            <td class="num">687</td>
+            <td class="num">687</td>
+            <td class="num">6,353.99</td>
+            <td class="num">6,577.86</td>
+            <td class="num pos">+223.88</td>
+          </tr>
+          <tr class="sub-row">
+            <td>构成拆解 A：仅 2020 年有有效收入、2021 年退出或缺失</td>
+            <td class="num">69</td>
+            <td class="num">—</td>
+            <td class="num">6,264.40</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+          </tr>
+          <tr class="sub-row">
+            <td>构成拆解 B：仅 2021 年新进入或恢复有效收入</td>
+            <td class="num">—</td>
+            <td class="num">105</td>
+            <td class="num">—</td>
+            <td class="num">4,715.40</td>
+            <td class="num">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="unit-note">注：全样本企业数核对：2020 年 756 = 687 + 69；2021 年 792 = 687 + 105。口径差（全样本差额 − 平衡样本差额）= -238.74 万元。</p>
+
+    <div class="two-col">
+      <div>
+        <p>
+          <strong>为什么会出现一降一升的反差？</strong>2021 年仅本年有有效收入的 <strong>105 家</strong>企业（新设企业或上年收入缺失企业）平均营业收入仅为 <strong>4,715.40 万元</strong>，比共同企业 2021 年均值（6,577.86 万元）低 1,862.46 万元，也明显低于仅 2020 年有值的 69 家均值（6,264.40 万元）。大量小规模新样本进入分母，稀释了 2021 年的全样本横截面均值。
+        </p>
+        <p>
+          纵观全部五对相邻年份（右图），平衡样本差额始终稳定在 <strong>+223.88 至 +501.51 万元</strong>，反映连续存续披露企业的内生扩张；全样本差额则在 <strong>-14.86 至 +535.11 万元</strong>大幅摆动（如 2021→2022 因新进入样本均值达 7,496.75 万元而放大涨幅）。全样本受<strong>样本构成效应</strong>支配，平衡样本则带有<strong>连续存续筛选特征</strong>，解读时须明确区分，且两者均不能直接解释为宏观因果效应。
+        </p>
+      </div>
+      <figure>
+        <img src="./assets/q6_scope_diff.png" alt="相邻年份平均营业收入差额折线图">
+        <figcaption>图 3　2019—2024 相邻年份平均营业收入差额：全样本 vs 平衡样本（万元）</figcaption>
+      </figure>
+    </div>
+
+    <details>
+      <summary>展开查看：2019—2024 全部五对相邻年份全样本与平衡样本对比表</summary>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>相邻年份</th><th class="num">全样本企业数</th>
+              <th class="num">全样本上年均值</th><th class="num">全样本本年均值</th>
+              <th class="num">全样本差额</th><th class="num">平衡样本数</th>
+              <th class="num">平衡上年均值</th><th class="num">平衡本年均值</th>
+              <th class="num">平衡差额</th><th class="num">全样本 − 平衡</th>
+            </tr>
+          </thead>
+          <tbody><tr class=''><td>2019→2020</td><td class='num'>732 → 756</td><td class='num'>5,895.68</td><td class='num'>6,345.81</td><td class='num pos'>+450.13</td><td class='num'>670</td><td class='num'>5,997.32</td><td class='num'>6,498.83</td><td class='num pos'>+501.51</td><td class='num neg'>-51.38</td></tr>
+<tr class='highlight-row'><td>2020→2021</td><td class='num'>756 → 792</td><td class='num'>6,345.81</td><td class='num'>6,330.95</td><td class='num neg'>-14.86</td><td class='num'>687</td><td class='num'>6,353.99</td><td class='num'>6,577.86</td><td class='num pos'>+223.88</td><td class='num neg'>-238.74</td></tr>
+<tr class=''><td>2021→2022</td><td class='num'>792 → 822</td><td class='num'>6,330.95</td><td class='num'>6,866.06</td><td class='num pos'>+535.11</td><td class='num'>710</td><td class='num'>6,395.11</td><td class='num'>6,766.57</td><td class='num pos'>+371.46</td><td class='num pos'>+163.66</td></tr>
+<tr class=''><td>2022→2023</td><td class='num'>822 → 868</td><td class='num'>6,866.06</td><td class='num'>7,057.68</td><td class='num pos'>+191.62</td><td class='num'>751</td><td class='num'>6,875.63</td><td class='num'>7,157.84</td><td class='num pos'>+282.21</td><td class='num neg'>-90.59</td></tr>
+<tr class=''><td>2023→2024</td><td class='num'>868 → 888</td><td class='num'>7,057.68</td><td class='num'>7,282.65</td><td class='num pos'>+224.97</td><td class='num'>785</td><td class='num'>7,051.85</td><td class='num'>7,330.68</td><td class='num pos'>+278.83</td><td class='num neg'>-53.86</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 问题四 -->
+  <section class="panel" id="q4">
+    <span class="sec-tag">问题四 · 数据局限与推断边界</span>
+    <h2>缺失机制、原始异常与合成口径决定了现有资料不能支持四类判断</h2>
+    <div class="callout warn">
+      <strong>方法论警示：</strong>结合年度缺失统计与原始报表回查，现有数据在<strong>缺失可解释性、微观字段准确性、财务细项完备性及因果识别条件</strong>四个方面存在明确边界，不能支持超出口径的实质性推断。
+    </div>
+
+    <ul class="tight">
+      <li>
+        <strong>1. 不能将“缺失或未匹配”等同于“零值、未注册、永久存续或其他行业”：</strong>
+        合并面板 5,025 条记录中，营业收入缺失 <strong>167 条</strong>、净利润缺失 <strong>116 条</strong>、资产缺失 <strong>14 条</strong>、负债与权益各缺失 <strong>8 条</strong>（其中含 4 份因原始 <code>amount_unit</code> 缺失而按规则整行置空五项金额的报告），缺失无法区分企业实际零收入与漏报；未匹配登记信息 <strong>11 条</strong>（涉及 <code>E000081</code>、<code>E000559</code> 两家企业）不代表无照经营，登记表 998 家中 <code>exit_date</code> 为空的 <strong>949 家</strong>仅代表截至资料整理时点暂未记录退出；行业总缺失 <strong>182 条</strong>必须拆分为“未匹配年度属性表 <strong>58 条</strong>”与“已匹配属性但行业字段为空 <strong>124 条</strong>”，若缺失与企业规模或存续状态相关，行业分组与平衡面板统计还会面临非随机缺失偏差。
+      </li>
+      <li>
+        <strong>2. 不能在未经原始凭证复核前采信个别微观衍生指标（如极端人均营业收入）：</strong>
+        原始文件核查发现高度疑似<strong>列错位</strong>记录：<code>REP-E000263-2023-1</code> 与 <code>REP-E000248-2023-1</code> 在原始 Excel（单位：元）中“资产”仅为 602 与 473，“员工数”却高达 14,320,300 与 318,007,500（<code>REP-E000250-2020-1</code> 亦类似，资产 836 万元、员工数 9055.38）。清洗规则虽通过会计恒等式检查将其资产、负债、权益置空，但前两条的员工数因形式上满足“非负整数”得以保留，导致算出的人均营业收入低至 <code>0.0001 万元/人</code>，不能据此判断企业劳动效率低下；此外人均营业收入本身是总产出口径而非增加值口径，不能直接等同于严格意义上的劳动生产率。
+      </li>
+      <li>
+        <strong>3. 不能在缺乏利润表与现金流细项时定性异常盈亏成因：</strong>
+        2022 年有 3 份报告（<code>REP-E000021-2022-1</code>、<code>REP-E000022-2022-1</code>、<code>REP-E000023-2022-1</code>）净利润恰好为营业收入的 <strong>2.5000 倍</strong>，另有 46 份报告营业收入为 0 但存在非零净利润。由于数据仅含五项总量指标，缺少营业成本、期间费用、投资收益、公允价值变动及营业外收支细项，无法判断上述现象源于资产处置/投资收益还是合成数据设定的离群值。
+      </li>
+      <li>
+        <strong>4. 不能作真实宏观行业推断、跨期实际增长核算或因果归因：</strong>
+        全部金额均为未做价格指数平减的名义值，无法剥离价格波动与实际产出变化；且本数据集为教学合成样本，组间统计差异（如行业利润率差异）与跨年均值变动本身不具备因果识别效力。
+      </li>
+    </ul>
+  </section>
+
+  <!-- 附录 -->
+  <section class="panel" id="appendix">
+    <span class="sec-tag">附录 · 数据覆盖缺失表与清洗拦截汇总</span>
+    <h2>年度覆盖、缺失拆分与两批财报规则拦截记录</h2>
+
+    <h3>附表 1：2019—2024 年度记录覆盖与字段缺失统计表（区分未匹配与已匹配但为空）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>年度</th><th class="num">记录数</th><th class="num">企业数</th>
+            <th class="num">收入缺失</th><th class="num">净利润缺失</th>
+            <th class="num">资产缺失</th><th class="num">负债缺失</th>
+            <th class="num">权益缺失</th><th class="num">员工缺失</th>
+            <th class="num">未匹配登记</th><th class="num">未匹配属性</th>
+            <th class="num">已匹配行业空</th><th class="num">行业总缺失</th>
+          </tr>
+        </thead>
+        <tbody><tr class=''><td>2019</td><td class='num'>753</td><td class='num'>753</td><td class='num'>21</td><td class='num'>20</td><td class='num'>4</td><td class='num'>1</td><td class='num'>1</td><td class='num'>1</td><td class='num'>2</td><td class='num'>0</td><td class='num'>19</td><td class='num'>19</td></tr>
+<tr class=''><td>2020</td><td class='num'>787</td><td class='num'>787</td><td class='num'>31</td><td class='num'>16</td><td class='num'>2</td><td class='num'>2</td><td class='num'>2</td><td class='num'>3</td><td class='num'>2</td><td class='num'>2</td><td class='num'>20</td><td class='num'>22</td></tr>
+<tr class=''><td>2021</td><td class='num'>812</td><td class='num'>812</td><td class='num'>20</td><td class='num'>17</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td><td class='num'>9</td><td class='num'>20</td><td class='num'>29</td></tr>
+<tr class=''><td>2022</td><td class='num'>845</td><td class='num'>845</td><td class='num'>23</td><td class='num'>11</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td><td class='num'>12</td><td class='num'>20</td><td class='num'>32</td></tr>
+<tr class=''><td>2023</td><td class='num'>907</td><td class='num'>907</td><td class='num'>39</td><td class='num'>29</td><td class='num'>5</td><td class='num'>4</td><td class='num'>4</td><td class='num'>0</td><td class='num'>2</td><td class='num'>18</td><td class='num'>22</td><td class='num'>40</td></tr>
+<tr class=''><td>2024</td><td class='num'>921</td><td class='num'>921</td><td class='num'>33</td><td class='num'>23</td><td class='num'>3</td><td class='num'>1</td><td class='num'>1</td><td class='num'>4</td><td class='num'>1</td><td class='num'>17</td><td class='num'>23</td><td class='num'>40</td></tr>
+<tr class='highlight-row'><td>合计</td><td class='num'>5,025</td><td class='num'>1,000</td><td class='num'>167</td><td class='num'>116</td><td class='num'>14</td><td class='num'>8</td><td class='num'>8</td><td class='num'>8</td><td class='num'>11</td><td class='num'>58</td><td class='num'>124</td><td class='num'>182</td></tr></tbody>
+      </table>
+    </div>
+    <p class="unit-note">核验恒等式：行业总缺失（182）= 未匹配年度属性（58）+ 已匹配属性但行业为空（124）。四项衍生指标有效记录数：利润率 4,707、资产负债率 4,960、人均营业收入 4,799、营业收入同比增长率 3,572。</p>
+
+    <h3>附表 2：第 2 小题两批原始财报（未去重前）按规则置空单元格统计</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>清洗置空原因（依据 AGENTS.md 第二节）</th>
+            <th class="num">涉及唯一报告数（份）</th>
+            <th class="num">置空单元格数（含重叠副本）</th>
+          </tr>
+        </thead>
+        <tbody><tr><td>金额单位缺失或无法确认</td><td class='num'>4</td><td class='num'>20</td></tr>
+<tr><td>会计恒等式差额超过 0.03 万元</td><td class='num'>4</td><td class='num'>12</td></tr>
+<tr><td>员工数为负或非整数</td><td class='num'>8</td><td class='num'>8</td></tr>
+<tr><td>取值为负</td><td class='num'>6</td><td class='num'>6</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  数据来源：课程合成教学数据（<code>data/</code> 本地只读，未上传仓库） · 计算入口：<code>第一题-企业经营分析.ipynb</code> · 报告生成脚本：<code>scripts/build_report.py</code>
+</footer>
+
+<script>
+function switchDist(kind, btn) {
+  document.getElementById('dist-rev').style.display = (kind === 'rev') ? 'block' : 'none';
+  document.getElementById('dist-mgn').style.display = (kind === 'mgn') ? 'block' : 'none';
+  const buttons = btn.parentElement.querySelectorAll('button');
+  buttons.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function filterIndustry() {
+  const val = document.getElementById('ind-filter').value;
+  const rows = document.querySelectorAll('#ind-table tbody tr');
+  rows.forEach(r => {
+    r.style.display = (val === 'ALL' || r.dataset.ind === val) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>
