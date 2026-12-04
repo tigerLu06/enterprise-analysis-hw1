@@ -7,6 +7,8 @@
     "registry_unmatched": 11,
     "profile_unmatched": 58,
     "profile_outside_fin": 277,
+    "missing_period": 280,
+    "period_grid": 5294,
     "valid_counts": {
       "profit_margin": 4707,
       "debt_ratio": 4960,

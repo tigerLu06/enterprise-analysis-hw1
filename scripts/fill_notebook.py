@@ -68,6 +68,8 @@ def main():
         (setup_idx, code_cell(read("q2_0_helpers.py"))),
         (setup_idx, md_cell(read("q2_0_helpers.md"))),
         (find("> 请简述处理了哪些问题"), md_cell(read("a2_answer.md"))),
+        (find("### 第三步\u3000连接企业年度属性") + 1,
+         md_cell(read("a3_evidence.md"))),
         (find("### 第二步\u3000统计营业收入与利润率分布") + 1,
          md_cell(read("a5_2_answer.md"))),
         (find("### 第三步\u3000抽查两份报告") + 1, md_cell(read("a5_3_answer.md"))),

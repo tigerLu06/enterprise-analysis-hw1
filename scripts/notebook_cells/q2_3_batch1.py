@@ -58,7 +58,7 @@ def clean_financial(path):
 
     print("=" * 30, "② 整理文本", "=" * 30)
     text = tidy_text(raw)
-    assert text.height == raw.height
+    verify_text_tidy(raw, text, source)
     display(text_change_report(raw, text))
     display(show_text_changes(raw, text, ["report_id"]))
 

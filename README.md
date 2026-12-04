@@ -15,6 +15,7 @@ enterprise-analysis-hw1/
 │   └── report/                    # 第 7 小题 HTML 分析报告
 ├── scripts/                       # 实际使用的辅助脚本
 └── docs/
+    ├── data_dictionary.md         # 输出表数据字典（字段、类型、单位、缺失含义、公式）
     ├── specs/                     # 任务说明书
     ├── ai_logs/                   # AI 交互记录
     ├── review_log.md              # 人工检查与修改记录

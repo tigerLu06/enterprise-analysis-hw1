@@ -46,6 +46,23 @@ def tidy_text(df):
         for c in text_cols)
 
 
+def verify_text_tidy(before, after, label):
+    """04-3 第 8、16 页教师备注：原占位符/空白数量与新增 null 逐条对应；
+    其余非空单元格只允许发生“全角转半角 + 去首尾空白”的变化，不损失信息。"""
+    assert after.height == before.height, f"{label}文本整理改变了行数"
+    assert after.columns == before.columns
+    for c in before.columns:
+        norm = before[c].str.normalize("NFKC").str.strip_chars()
+        is_token = norm.str.to_lowercase().is_in(BLANK_TEXT).fill_null(False)
+        expected_null = before[c].is_null() | is_token
+        assert after[c].is_null().equals(expected_null), \
+            f"{label}.{c}：占位符与新 null 未逐条对应"
+        kept = ~expected_null
+        assert after[c].filter(kept).equals(norm.filter(kept)), \
+            f"{label}.{c}：非空值发生了规范化以外的改变"
+    print(f"{label}：占位符→null 逐条对应、其余单元格仅做全角/空白规范化 ✓")
+
+
 def text_change_report(before, after):
     """逐列统计文本整理改变的单元格数和空值数变化。"""
     return pl.DataFrame([

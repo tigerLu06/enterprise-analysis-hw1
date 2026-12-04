@@ -20,6 +20,9 @@ display(full_dups.head(10))
 financial_all = financial_stacked.unique(maintain_order=True)
 removed = financial_stacked.height - financial_all.height
 assert removed == b1_inner_extra + b2_inner_extra + cross_overlap
+# 只删确认的完整副本：去重前后报告编号集合不变，不丢失任何一份报告（04-3 第 17 页）
+assert financial_all["report_id"].n_unique() == financial_stacked["report_id"].n_unique()
+assert set(financial_all["report_id"]) == set(financial_stacked["report_id"])
 print(f"删除完全一致的副本：{removed} 行（第一批内 {b1_inner_extra} 行"
       f" + 第二批内 {b2_inner_extra} 行 + 跨批重叠 {cross_overlap} 行）")
 

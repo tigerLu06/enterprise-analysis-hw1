@@ -4,10 +4,10 @@ diagnose(registry_raw, "enterprise_registry.csv")
 
 # ② 整理文本：全角转半角、去首尾空白、缺失标记 → null
 registry_text = tidy_text(registry_raw)
-assert registry_text.height == registry_raw.height
+verify_text_tidy(registry_raw, registry_text, "企业登记表")
 print("文本整理前后各列变化：")
 display(text_change_report(registry_raw, registry_text))
-show_text_changes(registry_raw, registry_text, ["firm_id"])
+display(show_text_changes(registry_raw, registry_text, ["firm_id"]))
 
 # ③ 转换类型：先探测无法转换的非空原值（非空即停止），再严格转 Date 并核对缺失位置
 DATE_COLUMNS = ["established_date", "exit_date", "published_date"]
@@ -33,6 +33,9 @@ print("退出日期早于成立日期：",
       registry_typed.filter(col("exit_date") < col("established_date")).height)
 print("公布日期晚于 2026-01-01 资料截止日：",
       registry_typed.filter(col("published_date") >= pl.date(2026, 1, 1)).height)
+# 公布日期晚于退出日期：登记记录在退出后才公布，属合理情形，保留并标注
+print("公布日期晚于退出日期（保留并标注）：",
+      registry_typed.filter(col("published_date") > col("exit_date")).height)
 print("转换后字段类型：", {k: str(v) for k, v in registry_typed.schema.items()})
 display(registry_typed.select(DATE_COLUMNS).describe())
 

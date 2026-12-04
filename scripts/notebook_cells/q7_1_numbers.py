@@ -14,6 +14,8 @@ findings = {
         "registry_unmatched": registry_unmatched.height,
         "profile_unmatched": profile_unmatched.height,
         "profile_outside_fin": profile_outside_fin.height,
+        "missing_period": missing_period.height,
+        "period_grid": period_grid.height,
         "valid_counts": valid_counts.row(0, named=True),
     },
     "distribution": {

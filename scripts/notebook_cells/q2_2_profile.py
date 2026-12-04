@@ -4,10 +4,10 @@ diagnose(profile_raw, "enterprise_profile.xlsx")
 
 # ② 整理文本
 profile_text = tidy_text(profile_raw)
-assert profile_text.height == profile_raw.height
+verify_text_tidy(profile_raw, profile_text, "企业年度属性表")
 print("文本整理前后各列变化：")
 display(text_change_report(profile_raw, profile_text))
-show_text_changes(profile_raw, profile_text, ["firm_id", "report_year"])
+display(show_text_changes(profile_raw, profile_text, ["firm_id", "report_year"]))
 
 # ③ 转换类型与类别核查（04-3 第 27 页及场景 08：先核查全表类别，缺失保持为空）
 profile_probe = profile_text.with_columns(
